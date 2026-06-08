@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// Modelos principales para el SaaS Multiusuario
+
+enum Role {
+  PLATFORM_ADMIN
+  TENANT_ADMIN
+  USER
+}
+
+model User {
+  id            String    @id @default(uuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  password      String?   // Para mock provider
+  role          String    @default("USER") // Simulación de Enum para SQLite
+
+  // Relación a un Tenant si es un administrador de coworking
+  tenantId      String?
+  tenant        Tenant?   @relation(fields: [tenantId], references: [id])
+
+  // Reservas realizadas por el usuario
+  bookings      Booking[]
+}
+
+model Tenant {
+  id          String   @id @default(uuid())
+  name        String
+  domain      String?  @unique
+  stripeAccId String?  // Para pagos conectados en el futuro
+  createdAt   DateTime @default(now())
+  
+  // Administradores de este coworking
+  admins      User[]
+  // Espacios ofrecidos por este coworking
+  spaces      Space[]
+}
+
+model Space {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  price       Float    // Precio por día
+  capacity    Int      @default(1)
+  
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
+
+  bookings    Booking[]
+}
+
+model Booking {
+  id          String   @id @default(uuid())
+  date        DateTime
+  status      String   @default("PENDING") // PENDING, CONFIRMED, CANCELLED
+  totalPrice  Float
+  
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  
+  spaceId     String
+  space       Space    @relation(fields: [spaceId], references: [id])
+
+  createdAt   DateTime @default(now())
+}
