@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SpaceHub - Multi-Tenant Coworking SaaS 🚀
 
-## Getting Started
+SpaceHub is a modern, multi-tenant SaaS platform built for coworking spaces and shared offices. This project demonstrates advanced **Full-Stack architecture** focusing on robust Access Control (RBAC), database relationships, and financial integrations.
 
-First, run the development server:
+## ✨ Key Features
+- **Multi-tenant Architecture:** Data isolation between different workspaces.
+- **Role-Based Access Control (RBAC):** Strict permissions dividing Users, Admins, and SuperAdmins.
+- **Authentication & Security:** Secure session management using NextAuth.
+- **Database Modeling:** Relational entities managed with Prisma ORM.
+- **Financial Integration:** Simulated Stripe Checkout flow for booking spaces.
+- **Server-Side Rendering:** Utilizing Next.js 14 App Router for optimal SEO and performance.
+
+## 🛠️ Tech Stack
+- **Framework:** Next.js 14 (App Router)
+- **Language:** TypeScript
+- **Database ORM:** Prisma
+- **Authentication:** NextAuth.js
+- **Styling:** Tailwind CSS + Lucide Icons
+- **Deployment:** Ready for Vercel
+
+## ⚙️ Technical Decisions & Architecture
+* **Why Prisma?** Selected for its type-safety and seamless integration with TypeScript. In this demo, SQLite is used for rapid prototyping, but the schema is perfectly structured to migrate to PostgreSQL.
+* **Why NextAuth?** It provides a highly secure, cookie-based session management system that easily integrates with our Prisma database to validate user roles on every restricted route.
+* **Why Server Components?** Dashboards and private routes are heavily reliant on React Server Components (RSC) to minimize client-side JavaScript, ensuring fast load times and impenetrable route protection.
+
+## 🚀 Getting Started
+
+To run this project locally:
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/mirkopierottia-ctrl/spacehub-saas.git
+
+# 2. Install dependencies
+npm install
+
+# 3. Setup the database
+npx prisma generate
+npx prisma db push
+
+# 4. Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 👨‍💻 Author
+**Mirko Pierotti** - *Senior Frontend Engineer*
+[LinkedIn](https://www.linkedin.com) | [Portfolio](https://mirkopierottia-ctrl.github.io/Portfolio)
