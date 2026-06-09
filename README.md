@@ -1,41 +1,9 @@
 # SpaceHub SaaS
 
-SpaceHub is a multi-tenant SaaS platform built for coworking spaces and shared offices. This project focuses on demonstrating full-stack architecture, including Role-Based Access Control (RBAC), database relationships, and financial integrations.
+SpaceHub is a multi-tenant platform I built to handle coworking spaces and shared office administration. The core focus of this project is demonstrating a robust full-stack architecture with strict data isolation between tenants, leveraging Next.js 14 and the App Router for server-side rendering.
 
-## Key Features
-- Multi-tenant Architecture: Data isolation between different workspaces.
-- Role-Based Access Control (RBAC): Strict permissions dividing Users, Admins, and SuperAdmins.
-- Authentication & Security: Secure session management using NextAuth.
-- Database Modeling: Relational entities managed with Prisma ORM.
-- Financial Integration: Simulated Stripe Checkout flow for booking spaces.
-- Server-Side Rendering: Utilizing Next.js 14 App Router for optimal SEO and performance.
+The system features a complete Role-Based Access Control (RBAC) implementation. By integrating NextAuth for secure session management and Prisma ORM for relational database modeling, the application ensures that Users, Admins, and SuperAdmins have strictly defined boundaries. In this prototype, I used SQLite to quickly validate the data schema, though the design is completely prepared for a PostgreSQL migration in a production environment. 
 
-## Tech Stack
-- Framework: Next.js 14 (App Router)
-- Language: TypeScript
-- Database ORM: Prisma
-- Authentication: NextAuth.js
-- Styling: Tailwind CSS
-- Deployment: Vercel
+For the financial side of the platform, I integrated a simulated Stripe Checkout flow to demonstrate how space bookings and transactions would be handled in a real-world scenario. The entire dashboard and private routing system relies heavily on React Server Components (RSC) to minimize client-side JavaScript, which significantly improves load times and guarantees that unauthorized users cannot access protected routes.
 
-## Architecture
-- Prisma: Selected for its type-safety and seamless integration with TypeScript. SQLite is used for rapid prototyping, but the schema is structured to migrate to PostgreSQL easily.
-- NextAuth: Provides a highly secure, cookie-based session management system that integrates with the Prisma database to validate user roles on restricted routes.
-- Server Components: Dashboards and private routes rely on React Server Components (RSC) to minimize client-side JavaScript, ensuring fast load times and route protection.
-
-## Setup Instructions
-
-To run this project locally:
-
-```bash
-git clone https://github.com/mirkopierottia-ctrl/spacehub-saas.git
-npm install
-npx prisma generate
-npx prisma db push
-npm run dev
-```
-
-Open http://localhost:3000 in your browser.
-
-## Author
-Mirko Pierotti - Senior Frontend Engineer
+To run the application locally, you can clone the repository, run `npm install`, and then execute `npx prisma generate` followed by `npx prisma db push` to initialize the local database. Finally, running `npm run dev` will start the server on localhost:3000.
